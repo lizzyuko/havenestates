@@ -38,7 +38,7 @@ export default function StyleguidePage() {
       <Container className="space-y-20 py-16 sm:py-20">
         <SectionHeading
           as="h1"
-          eyebrow="Phase 1 · Design system"
+          eyebrow="Design system"
           title="Haven Estates foundations"
           description="Colours, type, controls and the local data layer that every page is built from. This page is for review and is hidden from search engines."
         />

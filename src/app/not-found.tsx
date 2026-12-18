@@ -1,21 +1,16 @@
-import { MapPinOff } from "lucide-react";
+import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { ButtonLink, Container, EmptyState } from "@/components/ui";
+import { NotFoundContent } from "@/components/layout/NotFoundContent";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
     <>
       <Header />
       <main id="main" className="flex-1">
-        <Container className="py-20">
-          <EmptyState
-            icon={MapPinOff}
-            title="We couldn't find that address"
-            description="The page may have moved, or the listing is no longer available."
-            action={<ButtonLink href="/properties/">Browse properties</ButtonLink>}
-          />
-        </Container>
+        <NotFoundContent />
       </main>
       <Footer />
     </>

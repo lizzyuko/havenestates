@@ -7,3 +7,5 @@ export { Logo } from "./Logo";
 export { Notice } from "./Notice";
 export { PropertyImage } from "./PropertyImage";
 export { SectionHeading } from "./SectionHeading";
+export { ConfirmDialog } from "./ConfirmDialog";
+export { Modal } from "./Modal";

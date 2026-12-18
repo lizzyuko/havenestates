@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { PhasePlaceholder } from "@/components/layout/PhasePlaceholder";
+import { PropertyDetails } from "@/components/property/PropertyDetails";
 import { SEED_PROPERTIES } from "@/data/properties";
+import { formatLocation } from "@/lib/format";
 
 // Static export: one HTML page per seed listing is generated at build time.
-// Listings added later in the admin dashboard are handled client-side
-// (see README, "Dynamic listings on a static host").
+// Listings created later in the admin dashboard are rendered client-side
+// by the not-found page (see README, "Dynamic listings on a static host").
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -15,20 +15,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/properties/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const property = SEED_PROPERTIES.find((p) => p.slug === slug);
-  return property ? { title: property.title, description: property.description.slice(0, 155) } : {};
+  if (!property) return {};
+  const description = property.description.slice(0, 155).trim() + "…";
+  return {
+    title: `${property.title}, ${formatLocation(property)}`,
+    description,
+    openGraph: { title: property.title, description, images: property.images.slice(0, 1) },
+  };
 }
 
 export default async function PropertyDetailsPage({ params }: PageProps<"/properties/[slug]">) {
   const { slug } = await params;
-  const property = SEED_PROPERTIES.find((p) => p.slug === slug);
-  if (!property) notFound();
-
-  return (
-    <PhasePlaceholder
-      phase={4}
-      eyebrow={`${property.area}, ${property.city}`}
-      title={property.title}
-      description="The full gallery, specifications, amenities, inspection form and enquiry form for this listing are built in Phase 4."
-    />
-  );
+  // Data is read on the client from localStorage, so admin edits are reflected.
+  return <PropertyDetails slug={slug} />;
 }
