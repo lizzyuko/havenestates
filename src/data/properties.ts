@@ -82,7 +82,7 @@ export const SEED_PROPERTIES: Property[] = [
     furnishing: "unfurnished",
     amenities: ["parking", "security", "water", "power"],
     images: [
-      photo("photo-1558036117-15d82a90b9b1"),
+      photo("photo-1628624747186-a941c476b7ef"),
       photo("photo-1560185007-cde436f6a4d0"),
       photo("photo-1556912173-3bb406ef7e77"),
     ],
@@ -111,7 +111,7 @@ export const SEED_PROPERTIES: Property[] = [
     images: [
       photo("photo-1600596542815-ffad4c1539a9"),
       photo("photo-1600585154526-990dced4db0d"),
-      photo("photo-1600607687644-c7171b42498b"),
+      photo("photo-1531971589569-0d9370cbe1e5"),
       photo("photo-1600573472550-8090b5e0745e"),
     ],
     featured: true,
@@ -193,7 +193,7 @@ export const SEED_PROPERTIES: Property[] = [
     amenities: ["waterfront", "security"],
     images: [
       photo("photo-1500382017468-9049fed747ef"),
-      photo("photo-1501785888041-af3ef285b470"),
+      photo("photo-1586771107445-d3ca888129ff"),
     ],
     featured: false,
     status: "active",
@@ -245,10 +245,10 @@ export const SEED_PROPERTIES: Property[] = [
     furnishing: "furnished",
     amenities: ["pool", "gym", "parking", "security", "elevator", "smart-home", "waterfront", "power"],
     images: [
-      photo("photo-1486406146926-c627a92ad1ab"),
-      photo("photo-1600607688969-a5bfcd646154"),
+      photo("photo-1597047084897-51e81819a499"),
+      photo("photo-1618221195710-dd6b41faaea6"),
       photo("photo-1600566753086-00f18fb6b3ea"),
-      photo("photo-1600585154363-67eb9e2e2099"),
+      photo("photo-1617806118233-18e1de247200"),
     ],
     featured: false,
     status: "active",
@@ -354,7 +354,7 @@ export const SEED_PROPERTIES: Property[] = [
     furnishing: "unfurnished",
     amenities: ["parking", "security", "water"],
     images: [
-      photo("photo-1449844908441-8829872d2607"),
+      photo("photo-1605146769289-440113cc3d00"),
       photo("photo-1600607687920-4e2a09cf159d"),
     ],
     featured: false,
@@ -380,8 +380,7 @@ export const SEED_PROPERTIES: Property[] = [
     furnishing: "unfurnished",
     amenities: ["security"],
     images: [
-      photo("photo-1628624747186-a941c476b7ef"),
-      photo("photo-1472214103451-9374bd1c798e"),
+      photo("photo-1592595896551-12b371d546d5"),
     ],
     featured: false,
     status: "active",

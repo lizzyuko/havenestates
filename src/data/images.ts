@@ -24,7 +24,7 @@ export const SITE_IMAGES = {
     apartment: photo("photo-1545324418-cc1a3fa10c00", 900),
     detached: photo("photo-1600596542815-ffad4c1539a9", 900),
     duplex: photo("photo-1600047509807-ba8f99d2cdde", 900),
-    terrace: photo("photo-1558036117-15d82a90b9b1", 900),
+    terrace: photo("photo-1628624747186-a941c476b7ef", 900),
     land: photo("photo-1500382017468-9049fed747ef", 900),
   },
 } as const;
