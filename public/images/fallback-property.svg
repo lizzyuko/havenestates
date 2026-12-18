@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Image unavailable">
+  <rect width="800" height="600" fill="#EFEBE2"/>
+  <g fill="none" stroke="#C4A46B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" transform="translate(320 220)">
+    <path d="M10 70 L80 12 L150 70"/>
+    <path d="M28 58 V150 H132 V58"/>
+    <path d="M66 150 V104 H94 V150"/>
+  </g>
+  <text x="400" y="430" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#777B76">Haven Estates</text>
+</svg>

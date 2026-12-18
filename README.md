@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Haven Estates
 
-## Getting Started
+> Find a place that feels like home.
 
-First, run the development server:
+Haven Estates is a property discovery and management platform for a fictional Nigerian real estate agency, built as a portfolio project. Visitors browse, filter and save listings across Lagos and Abuja and request inspections. An admin dashboard manages listings, enquiries and inspection requests.
+
+It runs entirely in the browser as a static site: no backend, no database, no paid services. Data is seeded into `localStorage` on first visit.
+
+> **Demo content.** Every property, address, testimonial and contact detail is fictional.
+
+## Build status
+
+The project is being built in eight reviewed phases.
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 1 | Project setup, architecture, design system | Done |
+| 2 | Homepage and reusable UI components | Next |
+| 3 | Property catalogue, search and filters | Planned |
+| 4 | Property details, favourites, enquiry forms | Planned |
+| 5 | Admin dashboard and property management | Planned |
+| 6 | Enquiry and inspection management | Planned |
+| 7 | Responsive, accessibility and functionality testing | Planned |
+| 8 | Documentation and deployment | Planned |
+
+## Tech stack
+
+- Next.js (App Router) with static export (`output: "export"`)
+- TypeScript
+- Tailwind CSS v4
+- Lucide React icons
+- Browser `localStorage` and `sessionStorage`
+
+## Getting started
+
+Requires Node.js 20.9 or newer (22 recommended, see `.nvmrc`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in ./out
+npm run preview    # serve ./out locally
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+During Phase 1, open `/styleguide/` to review the colours, typography, controls and the live data layer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/
+    (site)/           public pages with header and footer
+      page.tsx          homepage
+      properties/       catalogue and /properties/[slug] details
+      saved/ about/ contact/
+      styleguide/       design system review page (noindex)
+    admin/            admin dashboard (own layout)
+    layout.tsx        fonts, metadata
+    globals.css       design tokens (Tailwind @theme)
+  components/
+    ui/               Button, Field, Badge, Notice, PropertyImage...
+    layout/           Header, Footer
+  data/
+    properties.ts     16 seed listings
+    site.ts           company details, labels, navigation
+    images.ts         image URLs and fallback
+  hooks/              React hooks over the data layer
+  lib/
+    storage.ts        safe localStorage/sessionStorage access + change events
+    store.ts          typed, cached stores for useSyncExternalStore
+    guards.ts         runtime validation of stored data
+    db.ts             properties, favourites, enquiries, inspections, reset
+    filters.ts        catalogue filtering, sorting, URL query sync
+    auth.ts           demo-only admin sign-in
+    format.ts         Naira, dates, locations
+  types/              TypeScript interfaces for every entity
+```
 
-## Learn More
+## Data layer
 
-To learn more about Next.js, take a look at the following resources:
+- Seed listings are written to `localStorage` once, on first visit. Later visits never overwrite admin changes.
+- Every store is validated on read. Corrupted JSON or malformed records are dropped (and listings re-seeded) instead of crashing the UI.
+- Components read data through `useSyncExternalStore`, so server-rendered HTML and the first client render match (no hydration errors), and every open tab stays in sync.
+- Keys are versioned (`haven:v1:*`) so the schema can evolve later.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Demo admin account
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+A simulated login for demonstration only:
 
-## Deploy on Vercel
+- Email: `admin@havenestates.demo`
+- Password: `HavenDemo2026!`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This is **not** real authentication. The check runs in the browser and the credentials are public on purpose. See Known limitations.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+The target host is **Cloudflare Pages** (free plan). The build output is plain static files, so Netlify and Vercel work with the same settings. Full step-by-step instructions arrive in Phase 8. In short:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Output directory | `out` |
+| Node version | 22 (`NODE_VERSION=22` on Cloudflare) |
+
+## Known limitations
+
+- **Demo admin login.** Client-side only and not secure. A production version needs a real identity provider and server-side authorisation.
+- **Data is per browser.** Listings, favourites and submissions live in each visitor's `localStorage`. Admin changes are not shared between devices.
+- **Forms do not send email.** Submissions are saved locally and shown in the admin dashboard.
+
+## Image credits
+
+Property photography from [Unsplash](https://unsplash.com), used under the Unsplash License.

@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * HAVEN ESTATES DESIGN TOKENS
+ * Every colour, font and radius used in the app comes from here, so the
+ * brand can be adjusted in one place.
+ */
+@theme {
+  /* Brand */
+  --color-forest-50: #eef3f0;
+  --color-forest-100: #d5e2db;
+  --color-forest-200: #a9c3b5;
+  --color-forest-500: #2f5f4f;
+  --color-forest-700: #1f4b3e;
+  --color-forest: #183d32;
+  --color-forest-900: #10291f;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ivory: #f7f5f0;
+  --color-ivory-dark: #efebe2;
+  --color-champagne: #c4a46b;
+  --color-champagne-light: #e6d7b8;
+  --color-champagne-dark: #a3854f;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Neutrals */
+  --color-ink: #242824;
+  --color-muted: #777b76;
+  --color-line: #e8e7e2;
+  --color-line-strong: #d6d4cd;
+
+  /* Feedback */
+  --color-success: #3f7d5a;
+  --color-success-soft: #e8f2ec;
+  --color-error: #b0483f;
+  --color-error-soft: #f8eae8;
+  --color-warning: #a8772a;
+  --color-warning-soft: #f7efe1;
+
+  /* Typography */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), ui-serif, Georgia, serif;
+
+  /* Restrained radii: premium, not bubbly */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Subtle, warm shadows */
+  --shadow-soft: 0 1px 2px rgb(36 40 36 / 0.04), 0 4px 16px rgb(36 40 36 / 0.05);
+  --shadow-lift: 0 2px 4px rgb(36 40 36 / 0.05), 0 16px 40px rgb(36 40 36 / 0.1);
+
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.6s var(--ease-elegant) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .font-display {
+    @apply font-serif font-normal tracking-[-0.01em] text-ink;
+  }
+
+  ::selection {
+    @apply bg-champagne-light text-forest-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-champagne;
+  }
+
+  /* Stop iOS zooming into small form fields */
+  input, select, textarea {
+    font-size: 16px;
+  }
+  @media (min-width: 768px) {
+    input, select, textarea {
+      font-size: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small uppercase label used above section headings */
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.22em] text-champagne-dark;
+  }
 }
