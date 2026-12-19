@@ -17,8 +17,8 @@ export const SITE = {
   tagline: "Find a place that feels like home.",
   description:
     "Discover thoughtfully selected homes, apartments and land across Lagos and Abuja. A portfolio demonstration by Haven Estates.",
-  // Update this once you know your live address (used for SEO metadata and the sitemap).
-  url: "https://havenestates.pages.dev",
+  // Live address, used for SEO metadata and the sitemap.
+  url: "https://havenestates.lizzyuko.workers.dev",
   contact: {
     // Reserved-style demo details. The .demo domain and 0700 number are
     // not routable to a real person.

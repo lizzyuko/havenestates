@@ -8,7 +8,7 @@ It is built as a portfolio project and runs entirely in the browser as a static 
 
 > **Demo content.** Every property, address, testimonial and contact detail is fictional. Haven Estates is not a real company, and no listing is a verified real-world property.
 
-**Live demo:** `https://havenestates.pages.dev` _(replace with your address once deployed)_
+**Live demo:** [havenestates.lizzyuko.workers.dev](https://havenestates.lizzyuko.workers.dev)
 
 ---
 
@@ -43,7 +43,7 @@ Every change in the dashboard is reflected on the public site immediately (and i
 | Icons | Lucide React |
 | Fonts | DM Serif Display + DM Sans (self-hosted by `next/font`) |
 | Data | Browser `localStorage` and `sessionStorage` |
-| Hosting | Cloudflare Pages (free); also works on Netlify and Vercel |
+| Hosting | Cloudflare Workers static assets (free); also works on Cloudflare Pages, Netlify and Vercel |
 
 No other runtime dependencies.
 
@@ -120,25 +120,28 @@ public/
   images/                   fallback image
 ```
 
-## Deployment (Cloudflare Pages, free)
+## Deployment (Cloudflare Workers, free)
+
+The live site runs as a Cloudflare Worker that serves the static files in `out/`. `wrangler.jsonc` holds its settings, including `not_found_handling: "404-page"`, so unknown addresses (and listings created in the dashboard) get the site's `404.html`.
 
 1. Push this repository to GitHub.
-2. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com) (a free account needs no card).
-3. Go to **Workers & Pages → Create → Pages → Connect to Git**, authorise GitHub and pick this repository.
-4. Use these build settings:
+2. In the [Cloudflare dashboard](https://dash.cloudflare.com) (a free account needs no card), go to **Workers & Pages → Create → Import a repository** and pick this repository.
+3. Use these build settings:
 
    | Setting | Value |
    | --- | --- |
-   | Framework preset | `None` (or `Next.js (Static HTML Export)`) |
    | Build command | `npm run build` |
-   | Build output directory | `out` |
-   | Environment variable | `NODE_VERSION` = `22` |
+   | Deploy command | `npx wrangler deploy --assets=./out --name=havenestates --compatibility-date=2026-12-01` (or just `npx wrangler deploy`, which reads `wrangler.jsonc`) |
+   | Environment variable | `NODE_VERSION` = `22` (if the default Node is older than 20.9) |
 
-5. Click **Save and Deploy**. After a minute or two the site is live at `https://<project-name>.pages.dev`.
-6. Update `SITE.url` in `src/data/site.ts` to that address and push. Every later push to `main` redeploys automatically, and pull requests get preview URLs.
+4. Deploy. The site is live at `https://havenestates.<your-subdomain>.workers.dev`, and every push to `main` redeploys it.
+5. If the address differs, update `SITE.url` in `src/data/site.ts` and push.
+
+To deploy from your own computer instead: `npm run build`, then `npx wrangler deploy` (it asks you to sign in to Cloudflare the first time).
 
 ### Alternatives
 
+- **Cloudflare Pages (free):** Workers & Pages → Create → Pages → Connect to Git. Build command `npm run build`, output directory `out`.
 - **Netlify (free):** Add new site → Import from Git. Build command `npm run build`, publish directory `out`. `public/_headers` and the 404 page work as-is.
 - **Vercel (Hobby, free for non-commercial use):** Import the repository. Vercel detects Next.js and needs no extra settings.
 

@@ -3,7 +3,7 @@ import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
 /**
  * Haven Estates is exported as a fully static site (no server, no paid
- * services). The `out/` folder can be deployed to Cloudflare Pages,
+ * services). The `out/` folder can be deployed to Cloudflare Workers (static assets), Cloudflare Pages,
  * Netlify or Vercel on their free plans.
  */
 const nextConfig = (phase: string): NextConfig => ({

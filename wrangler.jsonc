@@ -1,0 +1,16 @@
+// Cloudflare Workers config: serves the static export in ./out.
+// Cloudflare's build runs: npm run build, then
+//   npx wrangler deploy --assets=./out --name=havenestates --compatibility-date=2026-12-01
+// Command-line flags override matching fields here; the assets options below still apply.
+{
+  "name": "havenestates",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /about -> /about/ (matches Next's trailingSlash: true output).
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get the site's 404.html, which also renders listings
+    // created in the admin dashboard (they exist only in localStorage).
+    "not_found_handling": "404-page"
+  }
+}
