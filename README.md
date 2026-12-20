@@ -147,14 +147,33 @@ To deploy from your own computer instead: `npm run build`, then `npx wrangler de
 
 ## Screenshots
 
-Add screenshots to `docs/screenshots/` and link them here, for example:
+**Homepage**
 
-```md
-![Homepage](docs/screenshots/home.png)
-![Property catalogue](docs/screenshots/catalogue.png)
-![Property details](docs/screenshots/details.png)
-![Admin dashboard](docs/screenshots/admin.png)
-```
+![Homepage hero with property search](docs/screenshots/home.jpg)
+
+![Featured listings](docs/screenshots/featured.jpg)
+
+**Property catalogue** with combined filters (Lagos, For Sale)
+
+![Property catalogue with filters](docs/screenshots/catalogue.jpg)
+
+**Property details** with gallery, specifications and inspection form
+
+![Property details page](docs/screenshots/details.jpg)
+
+**Mobile:** homepage, property page and filter drawer
+
+<p>
+  <img src="docs/screenshots/mobile-home.jpg" alt="Mobile homepage" width="260">
+  <img src="docs/screenshots/mobile-details.jpg" alt="Mobile property page" width="260">
+  <img src="docs/screenshots/mobile-filters.jpg" alt="Mobile filter drawer" width="260">
+</p>
+
+**Admin dashboard**
+
+![Admin overview](docs/screenshots/admin-overview.jpg)
+
+![Admin property management](docs/screenshots/admin-properties.jpg)
 
 ## Known limitations
 
@@ -172,3 +191,7 @@ The data layer (`src/lib/db.ts`) is the only module that touches storage. Swappi
 
 - Property photography from [Unsplash](https://unsplash.com), used under the Unsplash License.
 - Icons by [Lucide](https://lucide.dev).
+
+## License
+
+All rights reserved. The code is public for viewing as a portfolio piece; it may not be copied or reused without permission. See LICENSE.
